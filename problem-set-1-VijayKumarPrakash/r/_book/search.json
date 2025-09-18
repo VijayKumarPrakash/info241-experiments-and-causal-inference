@@ -1,0 +1,222 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Problem set 1",
+    "section": "",
+    "text": "Problem Set 1\nThis is the first problem set. To complete this problem set, please answer questions 1 - 5, which are each located in their own file. For this homework, please try to limit yourselves to using these libraries to conduct the work:\n\nlibrary(tidyverse)      # or dplyr; not both. \nlibrary(data.table) # pick either data.table",
+    "crumbs": [
+      "Problem Set 1"
+    ]
+  },
+  {
+    "objectID": "question_1.html",
+    "href": "question_1.html",
+    "title": "1  Reason with Notation",
+    "section": "",
+    "text": "1.1 Part (a)\nIn two sentences, explain the notation \\(Y_{i}(1)\\).\nThis refers to the potential outcome of the “ith” instance if this instance/subject was in the treatment group. Here, i is the index/position of the subject under study and 1 &lt;= i &lt;= N, where N is the total number of subjects in the study.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reason with Notation</span>"
+    ]
+  },
+  {
+    "objectID": "question_1.html#part-b",
+    "href": "question_1.html#part-b",
+    "title": "1  Reason with Notation",
+    "section": "1.2 Part (b)",
+    "text": "1.2 Part (b)\nIn two sentences, explain the notation \\(Y_1(1)\\).\nThis refers to the measure of the potential outcome of the first subject if this subject were to receive the treatment.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reason with Notation</span>"
+    ]
+  },
+  {
+    "objectID": "question_1.html#part-c",
+    "href": "question_1.html#part-c",
+    "title": "1  Reason with Notation",
+    "section": "1.3 Part (c)",
+    "text": "1.3 Part (c)\nIn two sentences, explain the notation \\(E[Y_i(1)|d_i=0]\\).\nThis is a conditional expectation (expected value of a random variable within a subgroup). It refers to the expectation of \\(Y_{i}(1)\\) when one subject is randomly selected from the list of subjects that were not in the treatment group.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reason with Notation</span>"
+    ]
+  },
+  {
+    "objectID": "question_1.html#part-d",
+    "href": "question_1.html#part-d",
+    "title": "1  Reason with Notation",
+    "section": "1.4 Part (d)",
+    "text": "1.4 Part (d)\nIn two sentences, explain the difference between the notation \\(E[Y_i(1)]\\) and \\(E[Y_i(1)|d_i=1]\\).\n\\(E[Y_i(1)]\\) is the expectation of potential outcome if all subjects were in the treatment group.\n\\(E[Y_i(1)|d_i=1]\\) is the expectation of \\(Y_{i}(1)\\) when a subject is randomly selected from a list of all the subjects that were actually in the treatment group.\nIn simple words, the first one is the population average, while the second one is the average of \\(Y_{i}(1)\\) within the sub-population of the treatment group.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Reason with Notation</span>"
+    ]
+  },
+  {
+    "objectID": "question_2.html",
+    "href": "question_2.html",
+    "title": "2  Visual Acuity with Simple Data",
+    "section": "",
+    "text": "2.1 Illustration\nUse the values in the table below to illustrate that \\(E[Y_i(1)]-E[Y_i(0)] = E[Y_i(1) - Y_i(0)]\\).\nTo do so, please write code that will index to the correct values in the table and calculate the difference between \\(E[Y_i(1)]\\) and \\(E[Y_i(0)]\\) for each subject. Then, calculate the average of these differences.\n# Use this code chunk to show your code work\nlen = nrow(table)\ney0 = mean(table$y_0)\ney1 = mean(table$y_1)\nprint(ey1 - ey0)\n\n[1] 2\n\nprint(mean(table$tau))\n\n[1] 2",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Visual Acuity with Simple Data</span>"
+    ]
+  },
+  {
+    "objectID": "question_2.html#data-possibilities",
+    "href": "question_2.html#data-possibilities",
+    "title": "2  Visual Acuity with Simple Data",
+    "section": "2.2 Data Possibilities",
+    "text": "2.2 Data Possibilities\nIs it possible to collect all necessary values and construct a table like the one provided in real life? Explain why or why not?\nIn real life, it is not possible to collect and construct a table like this because at any given time, a subject can either be in the treatment group or in the control group, i.e. we can measure Y(0) or Y(1) but not both. So one reading is factual while the other can only be inferred/guessed with the help of randomization.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Visual Acuity with Simple Data</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html",
+    "href": "question_3.html",
+    "title": "3  Visual Acuity",
+    "section": "",
+    "text": "3.1 Treatment effect\nCompute the individual treatment effect for each of the ten children.\n# Use this code chunk to show your code work\nd$treatment_effect = d$y_1 - d$y_0\nprint(d)\n\n    child   y_0   y_1 treatment_effect\n    &lt;int&gt; &lt;num&gt; &lt;num&gt;            &lt;num&gt;\n 1:     1   1.2   1.2              0.0\n 2:     2   0.1   0.7              0.6\n 3:     3   0.5   0.5              0.0\n 4:     4   0.8   0.8              0.0\n 5:     5   1.5   0.6             -0.9\n 6:     6   2.0   2.0              0.0\n 7:     7   1.3   1.3              0.0\n 8:     8   0.7   0.7              0.0\n 9:     9   1.1   1.1              0.0\n10:    10   1.4   1.4              0.0",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#story-time",
+    "href": "question_3.html#story-time",
+    "title": "3  Visual Acuity",
+    "section": "3.2 Story time",
+    "text": "3.2 Story time\nTell a “story” that could explain this distribution of treatment effects. In particular, discuss what might cause some children to have different treatment effects than others.\n\n# Use this code chunk to show your code work (if needed)\n# This gets a frequency distribution of treatment effects\ntable(d$treatment_effect)\n\n\n-0.9    0  0.6 \n   1    8    1 \n\n\nAnswer: We see that with the exception of two children, nobody shows a treatment effect of any kind. It’s possible that child 2 may have had some kind of LASIK surgery that the experimenters failed to notice. And child 5 might have had an accident that damaged their eyes. Or maybe this kid spent a lot of time video-gaming with a VR headset and this could have led to the poorer eyesight. These are all confounders that might explain why the treatment effect isn’t uniform across all the children in the study.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#true-ate",
+    "href": "question_3.html#true-ate",
+    "title": "3  Visual Acuity",
+    "section": "3.3 True ATE",
+    "text": "3.3 True ATE\nFor this population, what is the true average treatment effect (ATE) of playing outside.\n\n# Use this code chunk to show your code work\nmean(d$treatment_effect)\n\n[1] -0.03\n\n\nAnswer: Overall this data shows a tiny negative effect on eyesight if children play outside at least 10 hours a week from age 3-6.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#even-odd-split",
+    "href": "question_3.html#even-odd-split",
+    "title": "3  Visual Acuity",
+    "section": "3.4 Even-Odd split",
+    "text": "3.4 Even-Odd split\nSuppose we are able to do an experiment in which we can control the amount of time these children play outside for three years. We happen to randomly assign the odd-numbered children to treatment and the even-numbered children to control. What is the estimate of the ATE you would reach under this assignment? (Please describe your work.)\n\n# Use this code chunk to show your code work\n# I know this isn't the smartest way to do this, but I'm just finding a solution that works for now\nodd_indices = c(1,3,5,7,9)\neven_indices = c(2,4,6,8,10)\n\n# For odd indices, look at treatment\nmean(d[odd_indices]$y_1)\n\n[1] 0.94\n\n# For even indices look at control\nmean(d[even_indices]$y_0)\n\n[1] 1\n\n# ATE is treatment - control\neven_odd_ate = mean(d[odd_indices]$y_1) - mean(d[even_indices]$y_0)\neven_odd_ate\n\n[1] -0.06\n\n\nAnswer: In this case, the ATE estimate would be -0.06.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#biased-or-unbiased",
+    "href": "question_3.html#biased-or-unbiased",
+    "title": "3  Visual Acuity",
+    "section": "3.5 Biased or Unbiased?",
+    "text": "3.5 Biased or Unbiased?\nHow different is the estimate from the truth? In your own words, why is there a difference? Does this mean that the estimator is a biased or an unbiased estimator? Does this mean that the estimate is biased or unbiased?\n\n# Use this code chunk to show your code work\nmean(d$treatment_effect) - even_odd_ate\n\n[1] 0.03\n\nmean(d[odd_indices]$y_0)\n\n[1] 1.12\n\nmean(d[even_indices]$y_0)\n\n[1] 1\n\n\nAnswer: The difference of the even-odd ATE from the truth is very tiny (just 0.03 units of visual acuity). There is a difference because we randomly assigned half the population to treatment and the other half to control. If we do this multiple times, the expectation is that on average, the ATE estimate would converge towards the true ATE. This question is confusing, but I think the estimator is not biased, and neither is the estimate. The mean of Y0 for both groups are pretty close (1 vs 1.12) so this turns out to be a good random sample method.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#how-many-splits-are-possible",
+    "href": "question_3.html#how-many-splits-are-possible",
+    "title": "3  Visual Acuity",
+    "section": "3.6 How many splits are possible?",
+    "text": "3.6 How many splits are possible?\nWe just considered one way (odd-even) an experiment might split the children. How many different ways (every possible way) are there to split the children into a treatment versus a control group (assuming at least one person is always in the treatment group and at least one person is always in the control group)?\n\n# Use this code chunk to show your code work\nchoose(10,1) + choose(10,2) + choose(10,3) + choose(10,4) + choose(10,5) + choose(10,6) + choose(10,7) + choose(10,8) + choose(10,9)\n\n[1] 1022\n\n\nAnswer: This is a classic combinations problem. I can translate it to: in how many ways can you choose x children out of 10, where x = 1 to 9. So 10C1 + 10C2 + 10C3 + … + 10C9. This amounts to 1022 ways. I know my methodology was not the most optimal way to do this, but I’m pressed for time!",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#observational-study",
+    "href": "question_3.html#observational-study",
+    "title": "3  Visual Acuity",
+    "section": "3.7 Observational study",
+    "text": "3.7 Observational study\nSuppose that we decide it is too hard to control the behavior of the children, so we do an observational study instead. Children 1-5 choose to play an average of more than 10 hours per week from age 3 to age 6, while Children 6-10 play less than 10 hours per week. Compute the difference in means from the resulting observational data.\n\n# Use this code chunk to show your code work\nfirst_indices = c(1:5)\nlast_indices = c(6:10)\n\n# For odd indices, look at treatment\nmean(d[first_indices]$y_1)\n\n[1] 0.76\n\n# For even indices look at control\nmean(d[last_indices]$y_0)\n\n[1] 1.3\n\n# ATE is treatment - control\nfirst_last_ate = mean(d[first_indices]$y_1) - mean(d[last_indices]$y_0)\nfirst_last_ate\n\n[1] -0.54\n\n\nAnswer: With this study, we see the ATE is -0.54, implying that playing outside for more than 10 hours a week is actually detrimental to eyesight.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_3.html#observational-ate",
+    "href": "question_3.html#observational-ate",
+    "title": "3  Visual Acuity",
+    "section": "3.8 Observational ATE",
+    "text": "3.8 Observational ATE\nCompare your answer in Observational study to the true ATE. In your own words what causes the difference? Does this mean that the estimator is a biased or an unbiased estimator? Does this mean that the estimate is biased or unbiased?\n\n# Use this code chunk to show your code work (if needed)\nmean(d$treatment_effect) - first_last_ate\n\n[1] 0.51\n\nmean(d[first_indices]$y_0)\n\n[1] 0.82\n\nmean(d[last_indices]$y_0)\n\n[1] 1.3\n\n\nAnswer: The difference here is 0.51 points of acuity, with the eyesight being worse in the observational study. This difference is observed because of non-random assignment. Even though the children automatically enrolled in control/treatment without any nudging or knowledge (which makes it seem like a natually random assignment) the y0 values indicate that there is a systemic difference between the two groups already at the outset (mean Y0 is 0.82 for first five, and the mean Y0 is 1.3 for the second five children). So the kids that chose to play outside already had poor eyesight to begin with. So in this case, I’d argue that the estimator is biased, and the estimate reflects this bias. Maybe the first five kids already had poor eyesight because they are from a poorer demographic and lived in a place with more air pollution and spent more time outdoors.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Visual Acuity</span>"
+    ]
+  },
+  {
+    "objectID": "question_4.html",
+    "href": "question_4.html",
+    "title": "4  What even is an experiment?",
+    "section": "",
+    "text": "4.1 Define your terms",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What even *is* an experiment?</span>"
+    ]
+  },
+  {
+    "objectID": "question_4.html#define-your-terms",
+    "href": "question_4.html#define-your-terms",
+    "title": "4  What even is an experiment?",
+    "section": "",
+    "text": "An experiment is: a sequence of steps performed by a researcher where they administer an intervention to some people randomly, and not others, and measure a certain outcome for all people involved, in order to make a claim about whether or not the intervention changes anything for these people.\nAn experiment provides the following statistical guarantees: randomization, causality (the ability to say that A, and only A, leads to B) and the isolation of the effect of one variable on another (i.e. we are able to rule out confounding factors)\nAn observational study is: a sequence of steps performed by a researcher where they passively (maybe even covertly) look at two groups of people in the real world, where one naturally or externally receive some intervention and others don’t, and measure a certain outcome for all people involved\nAn observational study provides the following statistical guarantees: association, or correlation, but not causality, which I believe just gives us fun facts but no meaningful or actionable causal claims. However, it is a good precedent to set up an experiment to establish/rule out causality!",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What even *is* an experiment?</span>"
+    ]
+  },
+  {
+    "objectID": "question_4.html#does-a-random-iid-sample-produce-an-unbiased-treatment-effect-estimate",
+    "href": "question_4.html#does-a-random-iid-sample-produce-an-unbiased-treatment-effect-estimate",
+    "title": "4  What even is an experiment?",
+    "section": "4.2 Does a random (iid sample) produce an unbiased treatment effect estimate?",
+    "text": "4.2 Does a random (iid sample) produce an unbiased treatment effect estimate?\nAssume that a researcher takes a random sample of elementary school children and compares the grades of those who were previously enrolled in an early childhood education program with the grades of those who were not enrolled in such a program. Is this an experiment, an observational study, or something in between?\nAnswer: This is an observational study because the researcher did not perform any intervention. Yes, there’s random selection of elementary school children, but there’s no randomization in the sense that the researcher did not decide who went to an early childhood program or not. They are simply observing/studying this after the fact. There’s lots of room for confounding variables to be involved here (family affluence, ability to afford private tutors, acccess to textbooks/technology, etc.) so this would make for an observational study and not an experiment.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What even *is* an experiment?</span>"
+    ]
+  },
+  {
+    "objectID": "question_4.html#what-if-an-official-agency-produces-the-idd-sample",
+    "href": "question_4.html#what-if-an-official-agency-produces-the-idd-sample",
+    "title": "4  What even is an experiment?",
+    "section": "4.3 What if an official agency produces the idd sample?",
+    "text": "4.3 What if an official agency produces the idd sample?\nAssume that the researcher works together with an organization that provides early childhood education and offer free programs to certain children. However, which children that received this offer was not randomly selected by the researcher but rather chosen by the local government. (Assume that the government did not use random assignment but instead gives the offer to students who are deemed to need it the most) The research follows up a couple of years later by comparing the elementary school grades of students offered free early childhood education to those who were not. Is this an experiment, an observational study, or something in between? Explain!\nAnswer: This would still qualify as an observational study, because the government assigned people to the program based on need. So there was no randomization, and there was a strong selection criteria to receive the treatment. This also means that the children who enrolled in this program may be systematically different from those who did not.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What even *is* an experiment?</span>"
+    ]
+  },
+  {
+    "objectID": "question_4.html#what-if-someone-else-randomly-assigns",
+    "href": "question_4.html#what-if-someone-else-randomly-assigns",
+    "title": "4  What even is an experiment?",
+    "section": "4.4 What if someone else randomly assigns",
+    "text": "4.4 What if someone else randomly assigns\nIf the government assigned students to treatment and control by “coin toss”, rather than simply sampling the population, would you say that the study is experimental or observational? Why? What, if any guarantees does this process provide?\nAnswer: In this case, it would be a true randomized controlled test. It means we can say the two groups are equivalent overall. This guarantees that we can make causal claims about the impact of early education programs on grades of students later on in elementary school, if the experiment was conducted properly.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>What even *is* an experiment?</span>"
+    ]
+  },
+  {
+    "objectID": "question_5.html",
+    "href": "question_5.html",
+    "title": "5  Moral Panic",
+    "section": "",
+    "text": "5.1 Explain the statements\nExplain the statement \\(E[Y_i(0)|D_i=0] = E[Y_i(0)|D_i=1]\\) in words. First, state the rote English language translation. Second, tell us the meaning of this statement. A full points solution will use the term “potential outcomes” twice.\nAnswer: This says that the average potential outcome for students who listened to death metal at least once a week is the same as the average potential outcome of students who listened to death metal less than once a week. In other words, students that do not receive treatment have the same expected untreated potential outcome as the treatment group would have if it were untreated.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Moral Panic</span>"
+    ]
+  },
+  {
+    "objectID": "question_5.html#can-you-believe-it",
+    "href": "question_5.html#can-you-believe-it",
+    "title": "5  Moral Panic",
+    "section": "5.2 Can you believe it",
+    "text": "5.2 Can you believe it\nDo you expect that this circumstance actually matches with the meaning that you’ve just written down? Why or why not?\nAnswer: I would suspect that this does not hold in real life, because of the non-random nature of students choosing to decide to death metal. It’s possible that those who do are systematically different from those who don’t. One story I can come up with is students of immigrants might not be exposed to death metal at home because their parents consume entertainment (music/TV) in their native language and genres, whereas American children might have more exposure to death metal. This brings in a lot of confounders – immigrant parents might put more pressure on their kids to study and allow them less time for entertainment. So we cannot say the following statement: “How students would perform if they are forced to listen to death metal weekly does not depend on weather they currently listen to it or not.” (I understand there’s a double-negative there – sorry!)",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Moral Panic</span>"
+    ]
+  }
+]

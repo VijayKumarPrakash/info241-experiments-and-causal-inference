@@ -1,0 +1,150 @@
+# Visual Acuity
+
+```{r}
+library(data.table)
+```
+
+Suppose we are interested in the hypothesis that children playing outside leads them to have better eyesight.
+
+Consider the following population of ten children whose visual acuity we can measure.
+
+-   Visual acuity is the decimal version of the fraction given as output in standard eye exams.
+-   Someone with 20/20 vision has acuity 1.0, while someone with 20/40 vision has acuity 0.5.
+-   Numbers greater than 1.0 are possible for people with better than “normal” visual acuity.
+
+```{r make visual data}
+d <- data.table(
+  child = 1:10, 
+  y_0 = c(1.2, 0.1, 0.5, 0.8, 1.5, 2.0, 1.3, 0.7, 1.1, 1.4), 
+  y_1 = c(1.2, 0.7, 0.5, 0.8, 0.6, 2.0, 1.3, 0.7, 1.1, 1.4)
+)
+```
+
+```{r}
+d
+```
+
+
+In this table:
+
+-   `y_1` means the measured *visual acuity* if the child were to play outside at least 10 hours per week from ages 3 to 6\
+-   `y_0` means the measured *visual acuity* if the child were to play outside fewer than 10 hours per week from age 3 to age 6;
+-   Both of these potential outcomes *at the child level* would be measured at the same time, when the child is 6.
+
+## Treatment effect
+
+Compute the individual treatment effect for each of the ten children.
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+d$treatment_effect = d$y_1 - d$y_0
+print(d)
+```
+
+## Story time
+
+Tell a "story" that could explain this distribution of treatment effects. In particular, discuss what might cause some children to have different treatment effects than others.
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work (if needed)
+# This gets a frequency distribution of treatment effects
+table(d$treatment_effect)
+```
+
+**Answer:** We see that with the exception of two children, nobody shows a treatment effect of any kind. It's possible that child 2 may have had some kind of LASIK surgery that the experimenters failed to notice. And child 5 might have had an accident that damaged their eyes. Or maybe this kid spent a lot of time video-gaming with a VR headset and this could have led to the poorer eyesight. These are all confounders that might explain why the treatment effect isn't uniform across all the children in the study. 
+
+## True ATE
+
+For this population, what is the true average treatment effect (ATE) of playing outside.
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+mean(d$treatment_effect)
+```
+
+**Answer:** Overall this data shows a tiny negative effect on eyesight if children play outside at least 10 hours a week from age 3-6.
+
+## Even-Odd split
+
+Suppose we are able to do an experiment in which we can control the amount of time these children play outside for three years. We happen to randomly assign the odd-numbered children to treatment and the even-numbered children to control. What is the estimate of the ATE you would reach under this assignment? (Please describe your work.)
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+# I know this isn't the smartest way to do this, but I'm just finding a solution that works for now
+odd_indices = c(1,3,5,7,9)
+even_indices = c(2,4,6,8,10)
+
+# For odd indices, look at treatment
+mean(d[odd_indices]$y_1)
+# For even indices look at control
+mean(d[even_indices]$y_0)
+
+# ATE is treatment - control
+even_odd_ate = mean(d[odd_indices]$y_1) - mean(d[even_indices]$y_0)
+even_odd_ate
+```
+
+
+**Answer:** In this case, the ATE estimate would be -0.06.
+
+## Biased or Unbiased?
+
+How different is the estimate from the truth? In your own words, why is there a difference? Does this mean that the estimator is a biased or an unbiased estimator? Does this mean that the estimate is biased or unbiased?
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+mean(d$treatment_effect) - even_odd_ate
+
+mean(d[odd_indices]$y_0)
+mean(d[even_indices]$y_0)
+```
+
+**Answer:** The difference of the even-odd ATE from the truth is very tiny (just 0.03 units of visual acuity). There is a difference because we randomly assigned half the population to treatment and the other half to control. If we do this multiple times, the expectation is that on average, the ATE estimate would converge towards the true ATE. This question is confusing, but I think the estimator is not biased, and neither is the estimate. The mean of Y0 for both groups are pretty close (1 vs 1.12) so this turns out to be a good random sample method. 
+
+## How many splits are possible?
+
+We just considered one way (odd-even) an experiment might split the children. How many different ways (every possible way) are there to split the children into a treatment versus a control group (assuming at least one person is always in the treatment group and at least one person is always in the control group)?
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+choose(10,1) + choose(10,2) + choose(10,3) + choose(10,4) + choose(10,5) + choose(10,6) + choose(10,7) + choose(10,8) + choose(10,9)
+```
+
+**Answer:** This is a classic combinations problem. I can translate it to: in how many ways can you choose x children out of 10, where x = 1 to 9. So 10C1 + 10C2 + 10C3 + ... + 10C9. This amounts to 1022 ways. I know my methodology was not the most optimal way to do this, but I'm pressed for time!
+
+## Observational study
+
+Suppose that we decide it is too hard to control the behavior of the children, so we do an observational study instead. Children 1-5 choose to play an average of more than 10 hours per week from age 3 to age 6, while Children 6-10 play less than 10 hours per week. Compute the difference in means from the resulting observational data.
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+first_indices = c(1:5)
+last_indices = c(6:10)
+
+# For odd indices, look at treatment
+mean(d[first_indices]$y_1)
+# For even indices look at control
+mean(d[last_indices]$y_0)
+
+# ATE is treatment - control
+first_last_ate = mean(d[first_indices]$y_1) - mean(d[last_indices]$y_0)
+first_last_ate
+```
+
+**Answer:** With this study, we see the ATE is -0.54, implying that playing outside for more than 10 hours a week is actually detrimental to eyesight.
+
+## Observational ATE
+
+Compare your answer in `Observational study` to the true ATE. In your own words what causes the difference? Does this mean that the estimator is a biased or an unbiased estimator? Does this mean that the estimate is biased or unbiased?
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work (if needed)
+mean(d$treatment_effect) - first_last_ate
+
+mean(d[first_indices]$y_0)
+mean(d[last_indices]$y_0)
+```
+
+**Answer:** The difference here is 0.51 points of acuity, with the eyesight being worse in the observational study. This difference is observed because of non-random assignment. Even though the children automatically enrolled in control/treatment without any nudging or knowledge (which makes it seem like a natually random assignment) the y0 values indicate that there is a systemic difference between the two groups already at the outset (mean Y0 is 0.82 for first five, and the mean Y0 is 1.3 for the second five children). So the kids that chose to play outside already had poor eyesight to begin with. So in this case, I'd argue that the estimator is biased, and the estimate reflects this bias. Maybe the first five kids already had poor eyesight because they are from a poorer demographic and lived in a place with more air pollution and spent more time outdoors. 
+
+

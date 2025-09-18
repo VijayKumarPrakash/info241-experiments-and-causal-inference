@@ -1,0 +1,20 @@
+# Moral Panic
+
+Suppose that a researcher finds that high school students who listen to death metal music at least once per week are more likely to perform badly on standardized test. 🤘
+
+As a consequence, the researcher writes an opinion piece in which she recommends parents to keep their kids away from "dangerous, satanic music".
+
+-   Let the potential outcomes to control, $Y_i(0)$, be each student's test score when listening to death metal at least one time per week.
+-   Let $Y_i(1)$ be the test score when listening to death metal less than one time per week.
+
+## Explain the statements
+
+Explain the statement $E[Y_i(0)|D_i=0] = E[Y_i(0)|D_i=1]$ in words. First, state the rote English language translation. Second, tell us the *meaning* of this statement. A full points solution will use the term "potential outcomes" twice.
+
+**Answer:** This says that the average potential outcome for students who listened to death metal at least once a week is the same as the average potential outcome of students who listened to death metal less than once a week. In other words, students that do not receive treatment have the same expected untreated potential outcome as the treatment group would have if it were untreated.
+
+## Can you believe it
+
+Do you expect that this circumstance actually matches with the meaning that you've just written down? Why or why not?
+
+**Answer:** I would suspect that this does not hold in real life, because of the non-random nature of students choosing to decide to death metal. It's possible that those who do are systematically different from those who don't. One story I can come up with is students of immigrants might not be exposed to death metal at home because their parents consume entertainment (music/TV) in their native language and genres, whereas American children might have more exposure to death metal. This brings in a lot of confounders – immigrant parents might put more pressure on their kids to study and allow them less time for entertainment. So we **cannot** say the following statement: "How students would perform if they are forced to listen to death metal weekly does not depend on weather they currently listen to it or not." (I understand there's a double-negative there – sorry!)

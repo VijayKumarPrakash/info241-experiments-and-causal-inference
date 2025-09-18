@@ -1,0 +1,29 @@
+# What even *is* an experiment?
+
+The following questions can be a little bit challenging. This is because the argument that you are being asked to make is based on the rote application of a definition. To begin with, it is useful for you to define what you mean when you write about either *an experiment* or *an observational study*. Then, with these definitions on hand, use the definitions to answer the following questions.
+
+## Define your terms
+
+-   **An experiment is:** a sequence of steps performed by a researcher where they administer an intervention to some people randomly, and not others, and measure a certain outcome for all people involved, in order to make a claim about whether or not the intervention changes anything for these people.
+-   **An experiment provides the following statistical guarantees:** randomization, causality (the ability to say that A, and only A, leads to B) and the isolation of the effect of one variable on another (i.e. we are able to rule out confounding factors)
+-   **An observational study is:** a sequence of steps performed by a researcher where they passively (maybe even covertly) look at two groups of people in the real world, where one naturally or externally receive some intervention and others don't, and measure a certain outcome for all people involved
+-   **An observational study provides the following statistical guarantees:** association, or correlation, but not causality, which I believe just gives us fun facts but no meaningful or actionable causal claims. However, it is a good precedent to set up an experiment to establish/rule out causality!
+
+## Does a random (iid sample) produce an unbiased treatment effect estimate?
+
+Assume that a researcher takes a random sample of elementary school children and compares the grades of those who were previously enrolled in an early childhood education program with the grades of those who were not enrolled in such a program. Is this an experiment, an observational study, or something in between?
+
+**Answer:** This is an observational study because the researcher did not perform any intervention. Yes, there's random selection of elementary school children, but there's no randomization in the sense that the researcher did not decide who went to an early childhood program or not. They are simply observing/studying this after the fact. There's lots of room for confounding variables to be involved here (family affluence, ability to afford private tutors, acccess to textbooks/technology, etc.) so this would make for an observational study and not an experiment.
+
+## What if an official agency produces the idd sample?
+
+Assume that the researcher works together with an organization that provides early childhood education and offer free programs to certain children. However, which children that received this offer was not randomly selected by the researcher but rather chosen by the local government. (Assume that the government did not use random assignment but instead gives the offer to students who are deemed to need it the most) The research follows up a couple of years later by comparing the elementary school grades of students offered free early childhood education to those who were not. Is this an experiment, an observational study, or something in between? Explain!
+
+**Answer:** This would still qualify as an observational study, because the government assigned people to the program based on need. So there was no randomization, and there was a strong selection criteria to receive the treatment. This also means that the children who enrolled in this program may be systematically different from those who did not.
+
+## What if someone else randomly assigns
+
+If the government assigned students to treatment and control by "coin toss", rather than simply sampling the population, would you say that the study is experimental or observational? Why? What, if any guarantees does this process provide?
+
+**Answer:** In this case, it would be a true randomized controlled test. It means we can say the two groups are equivalent overall. This guarantees that we can make causal claims about the impact of early education programs on grades of students later on in elementary school, if the experiment was conducted properly.
+

@@ -1,0 +1,22 @@
+project:
+  type: book
+
+book:
+  title: "Problem set 1"
+  author: "Vijay Kumar Prakash"
+  date: "18 September, 2025"
+  chapters:
+    - index.qmd
+    - question_1.qmd
+    - question_2.qmd
+    - question_3.qmd
+    - question_4.qmd
+    - question_5.qmd
+
+format:
+  html:
+    theme: cosmo
+  pdf:
+    documentclass: scrreprt
+
+editor: visual

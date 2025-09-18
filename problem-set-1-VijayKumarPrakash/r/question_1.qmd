@@ -1,0 +1,29 @@
+# Reason with Notation
+
+## Part (a)
+
+In two sentences, explain the notation $Y_{i}(1)$.
+
+This refers to the potential outcome of the "ith" instance if this instance/subject was in the treatment group. Here, *i* is the index/position of the subject under study and 1 \<= *i* \<= *N*, where *N* is the total number of subjects in the study.
+
+## Part (b)
+
+In two sentences, explain the notation $Y_1(1)$.
+
+This refers to the measure of the potential outcome of the *first* subject if this subject were to receive the treatment.
+
+## Part (c)
+
+In two sentences, explain the notation $E[Y_i(1)|d_i=0]$.
+
+This is a conditional expectation (expected value of a random variable within a subgroup). It refers to the expectation of $Y_{i}(1)$ when one subject is randomly selected from the list of subjects that were **not** in the treatment group.
+
+## Part (d)
+
+In two sentences, explain the difference between the notation $E[Y_i(1)]$ and $E[Y_i(1)|d_i=1]$.
+
+$E[Y_i(1)]$ is the expectation of potential outcome if all subjects were in the treatment group.
+
+$E[Y_i(1)|d_i=1]$ is the expectation of $Y_{i}(1)$ when a subject is randomly selected from a list of all the subjects that were actually in the treatment group.
+
+In simple words, the first one is the population average, while the second one is the average of $Y_{i}(1)$ within the sub-population of the treatment group.

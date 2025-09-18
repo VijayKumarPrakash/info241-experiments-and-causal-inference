@@ -1,0 +1,37 @@
+# Visual Acuity with Simple Data
+
+```{r}
+library(data.table)
+```
+
+```{r create fake data, include = TRUE}
+table <- data.table(
+  subject = 1:7, 
+  y_0 = c(10, 12, 15, 11, 10, 17, 16), 
+  y_1 = c(12, 12, 18, 14, 15, 18, 16),
+  tau = c(2, 0, 3, 3, 5, 1, 0)
+)
+
+table
+```
+
+## Illustration
+
+Use the values in the table below to illustrate that $E[Y_i(1)]-E[Y_i(0)] = E[Y_i(1) - Y_i(0)]$.
+
+To do so, please write code that will index to the correct values in the table and calculate the difference between $E[Y_i(1)]$ and $E[Y_i(0)]$ for each subject. Then, calculate the average of these differences.
+
+```{r, include = TRUE}
+# Use this code chunk to show your code work
+len = nrow(table)
+ey0 = mean(table$y_0)
+ey1 = mean(table$y_1)
+print(ey1 - ey0)
+print(mean(table$tau))
+```
+
+## Data Possibilities
+
+Is it possible to collect all necessary values and construct a table like the one provided in real life? Explain why or why not?
+
+In real life, it is **not** possible to collect and construct a table like this because at any given time, a subject can either be in the treatment group or in the control group, i.e. we can measure Y(0) or Y(1) but not both. So one reading is factual while the other can only be inferred/guessed with the help of randomization.
