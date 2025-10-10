@@ -1,0 +1,22 @@
+project:
+  type: book
+
+book:
+  title: "INFO 241: Problem Set 2"
+  author: "Vijay Kumar Prakash"
+  date: "10/09/2025"
+  chapters:
+    - index.qmd
+    - ./questions/00_hajj_description.qmd
+    - ./questions/01_paper_questions.qmd
+    - ./questions/02_paper_analysis.qmd
+    - ./questions/03_sports_cards.qmd
+format:
+  html:
+    cover-image: images/sproul.png
+    theme: cosmo
+  pdf:
+    documentclass: scrreprt
+    cover-image: images/sproul.png
+
+editor: source

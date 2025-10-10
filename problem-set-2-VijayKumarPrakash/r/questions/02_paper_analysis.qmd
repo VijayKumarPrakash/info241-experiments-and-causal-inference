@@ -1,0 +1,172 @@
+# Now, Analyze the Hajj Data!
+
+```{r}
+library(data.table)
+library(here)
+library(glue)
+```
+
+Now that you have thought about the design of the experiment, conduct analysis that is consistent with the paper. The researchers write that they use the $AES$, which you have reasoned about in an earlier question. I've given advice that instead of using this more complex concept, instead we will simply create the averages before the analysis.
+
+## State a null hypothesis
+
+State the sharp-null hypothesis that you will be testing.
+
+> H0: Getting selected for the Hajj via lottery has no impact on an individual's views towards others.
+
+## Load the data
+
+Load the data and store it in a variable called `d`.
+
+```{r load hajj data}
+d <- fread(here("data", "processed", "hajj_public.csv"))
+```
+
+## Create the average views
+
+There are several variables that contain views about people from other areas. These are stored in the variables that start with `views_`. Create a new variable called `views_others` that is the average of these variables.
+
+```{r create average views}
+views_factor <- grep("^views_", names(d), value = TRUE)
+
+# We remove nulls while computing means
+d[, views_others := rowMeans(.SD, na.rm = TRUE), .SDcols = views_factor]
+
+```
+
+```{r}
+d[, c("won_lottery", ..views_factor)]
+```
+
+Create a plot of the views toward others that you this is informative about this data. It could be a histogram, a boxplot, or whatever form you this is most informative to a reader. It would be a bonus if you could also show the views toward individual groups, but the main point is to communicate information about `views_others`.
+
+```{r plot views_others}
+library(ggplot2)
+ggplot(d, 
+  aes(x = views_others)) + 
+  geom_histogram(bins = 30, fill='gray', color='black') + 
+  theme_minimal() + 
+  labs(
+    title = "Distribution of Average Views Towards Others", 
+    x = "Views Others", 
+    y = "Count"
+  )
+```
+
+What, if anything do you note about this data?
+
+> The histogram is centered around a third of the way between 0 and 1, on a scale from -2 to +2. This indicates a "left-skew" meaning the data is concentrated towards the right, indicating overall a generally neutral-to-positive views about others.
+
+## Group by average
+
+Using `data.table`, group the data by `won_lottery` and report whether views toward others are generally more positive among lottery winners or lottery non-winners. This answer should be of the form `d[ , .(mean_views = ...), keyby = ...]` where you have filled in the `...` with the appropriate functions and variables.
+
+```{r actual hajj ate, include = TRUE}
+# the result should be a data.table with two columns and two rows
+# Calculate the mean views_others by won_lottery status
+hajj_group_mean <- d[ , .(mean_views = mean(views_others, na.rm=TRUE)), keyby = won_lottery] 
+
+print(hajj_group_mean)
+
+# from the `hajj_group_mean` produce a single, numeric vector that is the ate. 
+# check that it is numeric using `class(hajj_ate)`
+# ATE = mean(won_lottery) - mean(lost_lottery)
+hajj_ate        <- hajj_group_mean[won_lottery==1, mean_views] - hajj_group_mean[won_lottery==0, mean_views]
+cat("ATE is", round(hajj_ate, 2))
+```
+
+How much do views about other differ between those who won the lottery and those who did not?
+
+> The difference in views about others is 0.08 (on a scale from -2 to +2), with Hajj lottery winners showing more positive views than lottery losers. Whether or not that difference is significant requires further exploration.
+
+## Randomization inference: Simulate the sharp null hypothesis
+
+But is this a "meaningful" difference? Or, could a difference of this size have arisen from an "unlucky" randomization? Conduct 10,000 simulated random assignments under the sharp null hypothesis to find out. (Do not just copy the code from the async, think about how to write this yourself.)
+
+```{r hajj randomization inference, include=TRUE}
+## do your work to conduct the randomization inference here.
+## as a reminder, RI will randomly permute / assign the treatment variable
+## and recompute the test-statistic (i.e. the mean difference) under each permutation
+## this should be a numeric vector that has a length equal to the number 
+## of RI permutations you ran
+
+# Set seed to reproduce results (otherwise I'll have to rewrite analysis based on latest run of code)
+random_seed <- 22
+# set.seed(random_seed) 
+n_simulations <- 10000
+
+hajj_ri_distribution <- replicate(n_simulations, {
+  won_perm <- sample(d$won_lottery)
+  mean(d[won_perm == 1, views_others], na.rm = TRUE) - mean(d[won_perm == 0, views_others], na.rm = TRUE)
+})
+```
+
+```{r}
+# Validations
+head(hajj_ri_distribution)
+typeof(hajj_ri_distribution)
+```
+
+Create a plot of `hajj_ri_distribution` that is informative about the distribution of estimated treatment effects *if the sharp null hypothesis were true*.
+
+```{r}
+ggplot(
+  data.frame(ri = hajj_ri_distribution), 
+  aes(x = ri)) + 
+  geom_histogram(bins = 30, fill='yellow', color='black') + 
+  geom_vline(xintercept=hajj_ate, color='red') + theme_minimal() + 
+  labs(
+    title = "Distribution Under Sharp Null Hypothesis",
+    x = "Simulated ATE",
+    y = "Count (simulations)",
+    subtitle = paste("True ATE (red line):", round(hajj_ate, 4)),
+  )
+```
+
+## Randomization inference: At least as large
+
+How many of the simulated random assignments generate an estimated ATE that is at least as large as the actual estimate of the ATE?
+
+Conduct your work in the code chunk below, saving the results into `hajj_count_larger`, but also support your coding with a narrative description. In that narrative description (and throughout), use R's "inline code chunks" to write your answer consistent with each time your run your code.
+
+```{r hajj one-tailed count, include = TRUE}
+# length 1 numeric vector from comparison of `hajj_ate` and `hajj_ri_distribution`
+hajj_count_larger <- sum(hajj_ri_distribution >= hajj_ate)
+print(max(hajj_ri_distribution))
+print(length(hajj_count_larger))
+```
+
+<!-- Inline code chunks take the following form:  -->
+
+<!-- The randomization inference process generated `r hajj_count_larger` estimated effects that were larger than the true effect while assuming that the sharp null was true. These inline code chunks are opened and closed with a single back tick "`" and the letter "r" followed by a space and then the name of the variable that you want to print. You can read more about them here: https://bookdown.org/yihui/rmarkdown-cookbook/r-code.html -->
+
+I used a seed value (`r random_seed`) in the randomization inference process to reproduce data so technically the inline code chunk is not super helpful as my results will always be the same however many times this notebook is run. Upon conducting 10K shuffles of "treatment assignment" we find that `r hajj_count_larger` of the simulated estimated effects were larger than the true effect.
+
+## Randomization inference: one-sided p-value
+
+If there are `hajj_count_larger` (`r hajj_count_larger`) randomizations that are larger than `hajj_ate` (`r hajj_ate`), what is the *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.
+
+```{r hajj one-tailed p-value, include=TRUE}
+# length 1 numeric vector
+hajj_one_tailed_p_value <- (hajj_count_larger + 1) / (n_simulations + 1)
+print(hajj_one_tailed_p_value)
+```
+
+> We add 1 to the numerator and denominator to prevent getting a p-value of 0! That way, we don't need to include an "if" condition, and for large enough samples, the +1 won't make a huge impact. Assuming a standard level of significance (alpha = 0.05), this p-value `r hajj_one_tailed_p_value`` is much smaller, indicating that we can reject the sharp-null hypothesis, and conclude that difference did not occur due to random chance. In other words, the Hajj pilgrimage actually did have an impact on people's views on others!
+
+## Randomization inference: two-sided p-value
+
+Now, conduct a similar test, but for a two-sided p-value. You can either use two tests, one for larger than and another for smaller than; or, you can use an absolute value (`abs`). Both write the code in the following chunk, and include a narrative description of the result following your code.
+
+```{r hajj two-tailed p-value, include=TRUE}
+# length 1 numeric vector
+
+hajj_count_two_tailed <- sum(abs(hajj_ri_distribution) >= abs(hajj_ate))
+print(hajj_count_two_tailed)
+
+hajj_two_tailed_p_value <- (hajj_count_two_tailed + 1) / (n_simulations + 1)
+
+print(hajj_two_tailed_p_value)
+```
+
+> Here, too, assuming a standard level of significance (alpha = 0.05), we find the p-value `r hajj_two_tailed_p_value`` is much smaller, indicating that we can reject the sharp-null hypothesis, and conclude that difference did not occur due to random chance. In other words, the Hajj pilgrimage actually did have an impact on people's views on others!
